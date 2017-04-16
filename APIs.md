@@ -1,6 +1,6 @@
 Hotspice APIs
 
-This module provides Authentication/Authorization feature for users.
+Hot Spice is a on demand food ordering startup. They have an Android App for customers and a webapp interface for the operations team. This module provides required APIs for all the necessary operations needed for B2C/Operations use cases.
 
 | Version        | Modifications           | Modification By  | Updated At  |
 | ------------------- |:------------------------|:--------------------|:--------------------|
@@ -10,6 +10,7 @@ This module provides Authentication/Authorization feature for users.
 Below are the APIs:
 
   1.) /categories
+
         Description: This API is used for listing all the Categories.
         Method: GET
         Request Type: JSON/XML
@@ -26,6 +27,7 @@ Below are the APIs:
         
 
   2.) /categories
+
         Description: This API is used for adding a new Category.
         Method: POST
         Request Type: JSON/XML
@@ -46,6 +48,7 @@ Below are the APIs:
         ]
          
   3.) /dishes
+
         Description: This API is used for listing all the Dishes.
         Method: GET
         Request Type: JSON/XML
@@ -69,6 +72,7 @@ Below are the APIs:
        ]
 
   4.) /dishes
+
         Description: This API is used for adding a new Dish.
         Method: POST
         Request Type: JSON/XML
@@ -91,6 +95,7 @@ Below are the APIs:
 
   5.) /categories/dishes/{categoryId}
 
+        Description: This API is used for adding Dishes to Categories.
         Method: PUT
         Request Type: JSON/XML
         Response Type: JSON/XML
@@ -132,43 +137,72 @@ Below are the APIs:
 
   6.) /orders
 
+        Description: This API is used for listing all the orders.
         Method: GET
         Request Type: JSON/XML
         Response Type: JSON/XML
 
-        Sample Request:
-        {
-             "id": "CQZDXL",
-	     "name": "arpit",
-  	     "email": "arpit@catchthatbus.com",
-  	     "gender": "M",
-  	     "dob": "2016-10-10",
-  	     "phoneNumberCountryCode": "60",
-  	     "phoneNumber": "107187566",
-             "mobileVerified":"true"
-        }
+        Sample Response:
+        [
+         {
+           "customerOrderId": "58f34e41c039b962b5057b46",
+           "orderedDishes": [
+             {
+                "orderedDishId": "58f34e41c039b962b5057b45",
+                "selectedDishId": null,
+                "dish": {
+                   "dishId": "58f348f2c039b962b5057b42",
+                   "dishName": "Punjabi Thali",
+                   "price": 90,
+                   "type": "veg"
+                },
+                "quantity": 5,
+                "comments": "Extra spicy"
+              }
+              ],
+           "status": "PREPARING",
+           "statusCode": "1",
+           "placedAt": 1492340289289
+         }
+         ]
+7.) /orders?status={statusCode}&sort={sortField}&sortDirection={sortDirection}
+
+        Description: This API is also used for listing all the orders but has additional features. We can filter orders based on "Status" and sort the orders based on any field in asc/desc order.
+        Method: GET
+        Request Type: JSON/XML
+        Response Type: JSON/XML
+
+| Param        | Values           |
+| ------------------- |:------------------------|
+|   statusCode   | 0 - PLACED, 1 - PREPARING, 2 - DISPATCHED, 3 - DELIVERED, 4 - FULFILLED|
+|   sortField   | placedAt, status etc.|
+|   sortDirection   | A - Ascending, D - Descending |
 
         Sample Response:
-        {
-         "message": "Success",
-         "status": "0",
-         "userDetails": {
-             "id": "9ZYD5K",
-             "name": "John Walsh",
-             "email": "john.walsh@xyz.com",
-             "gender": null,
-             "dob": null,
-             "password": null,
-             "phoneNumberCountryCode": "60",
-             "phoneNumber": "60107187566",
-             "enabled": true,
-             "secret": "75UHU5SVNX5JFBIR",
-             "authenticationProvider": null,
-             "mobileVerified": true
-            }
-       }
+        [
+         {
+           "customerOrderId": "58f34e41c039b962b5057b46",
+           "orderedDishes": [
+             {
+                "orderedDishId": "58f34e41c039b962b5057b45",
+                "selectedDishId": null,
+                "dish": {
+                   "dishId": "58f348f2c039b962b5057b42",
+                   "dishName": "Punjabi Thali",
+                   "price": 90,
+                   "type": "veg"
+                },
+                "quantity": 5,
+                "comments": "Extra spicy"
+              }
+              ],
+           "status": "PREPARING",
+           "statusCode": "1",
+           "placedAt": 1492340289289
+         }
+         ]
 
-  7.) /orders
+  8.) /orders
 
         Method: POST
         Request Type: JSON/XML
