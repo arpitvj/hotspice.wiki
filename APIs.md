@@ -210,14 +210,14 @@ Below are the APIs:
 
         Sample Request:
        {
-	"orderedDishes":[
-	{
-	  "selectedDishId": "58f34a89c039b962b5057b44",
-    	  "quantity":5,
-	  "comments":"Extra spicy"
+        "orderedDishes":[
+         {
+            "selectedDishId": "58f34a89c039b962b5057b44",
+    	    "quantity":5,
+	    "comments":"Extra spicy"
+         }
+         ]
         }
-	]
-       }
 
         Sample Response:
         {
@@ -240,7 +240,7 @@ Below are the APIs:
         "statusCode": "0",
         "placedAt": 1492340289289
        }
-   8.) /orders/{customerOrderId}/status/{statusCode}
+   9.) /orders/{customerOrderId}/status/{statusCode}
         
         Method: PUT
         Request Type: JSON/XML
@@ -271,7 +271,7 @@ Below are the APIs:
         "placedAt": 1492340289289
      }
 
-   9.) /orders/{customerOrderId}
+   10.) /orders/{customerOrderId}
         
         Method: GET
         Request Type: JSON/XML
