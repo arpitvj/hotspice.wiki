@@ -46,7 +46,8 @@ Below are the APIs:
             "dishes": null
          }
         ]
-         
+        
+ 
   3.) /dishes
 
         Description: This API is used for listing all the Dishes.
@@ -71,6 +72,7 @@ Below are the APIs:
          }
        ]
 
+
   4.) /dishes
 
         Description: This API is used for adding a new Dish.
@@ -92,6 +94,7 @@ Below are the APIs:
           "price": 80,
           "type": "veg"
         }
+
 
   5.) /categories/dishes/{categoryId}
 
@@ -135,6 +138,7 @@ Below are the APIs:
         ]
       }
 
+
   6.) /orders
 
         Description: This API is used for listing all the orders.
@@ -165,6 +169,8 @@ Below are the APIs:
            "placedAt": 1492340289289
          }
          ]
+
+
 7.) /orders?status={statusCode}&sort={sortField}&sortDirection={sortDirection}
 
         Description: This API is also used for listing all the orders but has additional features. We can filter orders based on "Status" and sort the orders based on any field in asc/desc order.
@@ -202,8 +208,10 @@ Below are the APIs:
          }
          ]
 
+
   8.) /orders
 
+        Description: This API is used for placing a new oder. This API can be used to update the existing order as well.
         Method: POST
         Request Type: JSON/XML
         Response Type: JSON/XML
@@ -240,8 +248,11 @@ Below are the APIs:
         "statusCode": "0",
         "placedAt": 1492340289289
        }
+
+
    9.) /orders/{customerOrderId}/status/{statusCode}
         
+        Description: This API is used for updating the status of the order.
         Method: PUT
         Request Type: JSON/XML
         Response Type: JSON/XML
@@ -271,8 +282,10 @@ Below are the APIs:
         "placedAt": 1492340289289
      }
 
+
    10.) /orders/{customerOrderId}
         
+        Description: This API is used for getting the order detail of a particular order.
         Method: GET
         Request Type: JSON/XML
         Response Type: JSON/XML
